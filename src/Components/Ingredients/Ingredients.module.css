@@ -1,37 +1,54 @@
-.title {
-  margin: 0px;
+.card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--foreground);
+  box-shadow: var(--shadow);
 }
+
+.title {
+  margin: 0 0 12px;
+}
+
 .table {
+  width: 100%;
   border-collapse: collapse;
-  .tbody {
-    .tr {
-      padding: 10px;
 
-      td {
-        border-bottom: 2px solid #ccc;
-      }
+  .tr td {
+    padding: 12px 6px;
+    border-bottom: 1px solid var(--border);
+  }
 
-      .check {
-        width: 15px;
-        margin: 0;
-        line-height: 0;
+  .tr:last-child td {
+    border-bottom: none;
+  }
 
-        input {
-          margin: 0;
-          width: 20px;
-          height: 20px;
-        }
-      }
+  .tr:has(input:checked) td {
+    color: var(--text-2);
+    text-decoration: line-through;
+  }
 
-      .ingredient,
-      .unit,
-      .amount {
-        padding: 10px;
-      }
+  .check {
+    width: 32px;
 
-      .amount {
-        text-align: right;
-      }
+    input {
+      display: block;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--primary);
     }
+  }
+
+  .amount {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .unit {
+    width: 1%;
+    color: var(--text-2);
+    white-space: nowrap;
   }
 }

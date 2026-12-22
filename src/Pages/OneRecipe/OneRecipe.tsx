@@ -28,8 +28,8 @@ function OneRecipe() {
   return (
     <>
       <Header />
-      {isLoading && <div>Loading...</div>}
-      {!isLoading && !recipe && <div>Recipe not found</div>}
+      {isLoading && <div className={styles.status}>Laster inn oppskrift...</div>}
+      {!isLoading && !recipe && <div className={styles.status}>Fant ikke oppskriften</div>}
       {!isLoading && recipe && (
         <div className={styles.container1}>
           <div className={styles.container2}>

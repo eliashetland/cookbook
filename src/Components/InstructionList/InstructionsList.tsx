@@ -15,7 +15,8 @@ export default function InstructionsList({instructions}: InstructionsListProps) 
 
   return (
     <>
-      <h1 className={styles.title}>Slik gjør du</h1>
+      <section className={styles.card}>
+      <h2 className={styles.title}>Slik gjør du</h2>
 
       <ol className={styles.ol}>
         {currentInstructions &&
@@ -25,6 +26,7 @@ export default function InstructionsList({instructions}: InstructionsListProps) 
             </li>
           ))}
       </ol>
+      </section>
     </>
   );
 }

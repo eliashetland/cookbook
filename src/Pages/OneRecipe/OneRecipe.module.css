@@ -1,19 +1,24 @@
-
-.container1{
-    width:100%;
-    display: flex;
-    justify-content: center;
+.container1 {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 64px;
 }
 
 .container2 {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 90%;
+  max-width: 720px;
+
+  h1 {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    width: 90%;
-    max-width: 800px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    justify-content: space-between;
-  
+    font-size: 1.75rem;
+  }
+}
+
+.status {
+  padding: 64px 16px;
+  text-align: center;
+  color: var(--text-2);
 }

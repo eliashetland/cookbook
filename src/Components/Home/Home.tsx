@@ -1,3 +1,4 @@
+import { ArrowDownWideNarrow } from "lucide-react";
 import styles from "./Home.module.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -77,8 +78,9 @@ function Home() {
             <button
               className={styles.filterButton}
               onClick={() => setModalOpen(true)}
+              aria-label="Sorter"
             >
-              <i className="fa fa-arrow-down-wide-short"></i>
+              <ArrowDownWideNarrow size={18} />
             </button>
           </div>
 

@@ -1,3 +1,4 @@
+import { Minus, Plus } from "lucide-react";
 
 import { useEffect, useState } from "react";
 import styles from "./Amount.module.css";
@@ -18,13 +19,11 @@ export default function Amount({ unit, quantity, callback }: AmountProps) {
   return (
     <>
       <div className={styles.amountBox}>
-        <h3>Ingrediensene gir</h3>
-        <table>
-          <tbody>
-            <tr>
-              <td>
+        <span>Ingrediensene gir</span>
+        <div className={styles.stepper}>
                 <button
                   className={styles.button}
+                  aria-label="Færre"
                   disabled={currentQuantity <= 0}
                   onClick={() => {
                     const newQuantity = currentQuantity - 1;
@@ -32,10 +31,8 @@ export default function Amount({ unit, quantity, callback }: AmountProps) {
                     callback(newQuantity);
                   }}
                 >
-                  <i className="fa fa-light fa-minus"></i>
+                  <Minus size={18} />
                 </button>
-              </td>
-              <td>
                 <input
                   onChange={(e) => {
                     const newQuantity = parseFloat(e.target.value);
@@ -52,8 +49,6 @@ export default function Amount({ unit, quantity, callback }: AmountProps) {
                   
                   className={styles.inputIng}
                 />
-              </td>
-              <td>
                 <button
                   className={styles.button}
                   onClick={() => {
@@ -62,13 +57,10 @@ export default function Amount({ unit, quantity, callback }: AmountProps) {
                     callback(newQuantity);
                   }}
                 >
-                  <i className="fa fa-light fa-plus"></i>
+                  <Plus size={18} />
                 </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <h3>{unit}</h3>
+        </div>
+        <span>{unit}</span>
       </div>
     </>
   );

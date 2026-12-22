@@ -1,59 +1,67 @@
 .nav {
-  background-color: rgb(26, 46, 75);
-  height: 50px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  justify-content: space-between;
   justify-content: center;
-  align-items: center;
-  /* padding: 5px; */
+  height: 56px;
+  background-color: var(--primary);
 }
 
 .list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  max-width: 960px;
   margin: 0;
   padding: 0;
   list-style: none;
-  width: 90%;
-  max-width: 800px;
-  display: flex;
-  justify-content: center;
-  justify-content: space-between;
-
-
 
   li {
     display: flex;
     align-items: center;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
     justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    text-decoration: none;
     color: white;
-    font-size: large;
-    cursor: pointer;
-    
-    border-radius: 5px;
-
-    
-
-    a {
-      text-decoration: none;
-      color: rgb(255, 255, 255);
-      display: flex;
-      align-items: center;
-    }
-
-    i {
-      font-size: large;
-    }
+    font-weight: 600;
   }
 
-  .loggedInItems {
-    cursor: auto;
-    ul {
-        margin: 0;
-        padding: 0;
-        gap: 10px;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      gap: 20px;
-    }
+  a:hover {
+    background-color: rgb(255 255 255 / 12%);
   }
+
+  > li:first-child a {
+    padding-left: 0;
+    background: none;
+    font-size: 1.1rem;
+    color: white;
+  }
+
+  .loggedInItems ul {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .loggedInItems ul li:last-child {
+    color: rgb(255 255 255 / 75%);
+    padding-left: 6px;
+  }
+}
+
+.nav :focus-visible {
+  outline-color: white;
 }

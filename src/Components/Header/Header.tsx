@@ -1,3 +1,4 @@
+import { LogOut, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import styles from "./Header.module.css";
 import useSignOut from "react-auth-kit/hooks/useSignOut";
@@ -25,13 +26,13 @@ export default function Header() {
             {isAuthenticated && (
               <ul>
                 <li>
-                  <Link to="/create">
-                    <i className="fa fa-plus"></i>
+                  <Link to="/create" aria-label="Ny oppskrift">
+                    <Plus size={20} />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/login" onClick={logOut}>
-                    <i className="fa fa-right-from-bracket"></i>
+                  <Link to="/login" onClick={logOut} aria-label="Logg ut">
+                    <LogOut size={18} />
                   </Link>
                 </li>
                 <li>

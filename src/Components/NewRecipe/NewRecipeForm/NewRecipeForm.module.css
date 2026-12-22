@@ -3,139 +3,89 @@
   flex-direction: column;
   gap: 10px;
   width: 90%;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 10px;
-  border-radius: 10px;
-  box-shadow: 0px 0px 5px var(--border);
+  max-width: 720px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background-color: var(--foreground);
-  color: var(--text);
-  max-width: 800px;
+  box-shadow: var(--shadow);
+
+  > label {
+    margin-top: 12px;
+    font-weight: 600;
+  }
 
   input {
-    padding: 5px;
-    border-radius: 5px;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
     border: 1px solid var(--border);
-    background-color: var(--foreground);
-    color: var(--text);
+    border-radius: 10px;
+    background-color: var(--background);
   }
 
   button {
-    padding: 5px;
-    border-radius: 5px;
-    border: 1px solid var(--border);
-    background-color: var(--foreground);
-    color: var(--text);
+    min-height: 42px;
+    border: 1px dashed var(--primary);
+    border-radius: 10px;
+    background: none;
+    color: var(--primary);
+    font-weight: 600;
     cursor: pointer;
   }
 
-  .ingredientRow {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    width: 100%;
-    justify-content: space-between;
+  button:hover {
+    background-color: var(--primary-soft);
+  }
 
-    input:nth-child(1) {
-      flex-grow: 1;
-      width: 50%;
-    }
+  button[type="submit"] {
+    margin-top: 16px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--primary);
+    color: white;
+  }
 
-    input:nth-child(2) {
-      width: 40px;
-      flex-grow: 0;
-    }
-    input:nth-child(3) {
-      width: 60px;
-      flex-grow: 0;
-    }
-
-    .ingAmount {
-      text-align: right;
-    }
-
-    button {
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    button i {
-      font-size: 16px;
-      color: #333;
-    }
+  button[type="submit"]:hover {
+    background-color: var(--primary-dark);
   }
 
   .instructionsList {
     display: flex;
     flex-direction: column;
     gap: 10px;
-
-    .instructionsRow {
-      display: flex;
-      flex-direction: row;
-      gap: 10px;
-      width: 100%;
-      justify-content: space-between;
-
-      input {
-        width: auto;
-      }
-
-      input:nth-child(1) {
-        flex-grow: 1;
-        width: 100%;
-      }
-
-      input:nth-child(2) {
-        width: 60px;
-        flex-grow: 0;
-      }
-
-      button {
-        background: none;
-        border: none;
-        cursor: pointer;
-      }
-
-      button i {
-        font-size: 16px;
-        color: #333;
-      }
-    }
+    margin: 0;
+    padding-left: 20px;
   }
 
+  .instructionsRow,
+  .ingredientRow,
   .amountRow {
     display: flex;
-    flex-direction: row;
-    gap: 10px;
-    width: 100%;
-    justify-content: space-between;
+    gap: 8px;
+  }
 
-    input {
-      width: auto;
-    }
+  .instructionsRow input,
+  .ingredientRow input:nth-child(1),
+  .amountRow input:nth-child(2) {
+    flex: 1;
+  }
 
-    input:nth-child(1) {
-      width: 60px;
-      text-align: right;
-      flex-grow: 0;
-    }
+  .ingredientRow input:nth-child(2),
+  .amountRow input:nth-child(1) {
+    width: 72px;
+    text-align: right;
+  }
 
-    input:nth-child(2) {
-      flex-grow: 1;
-      width: 100%;
-    }
+  .ingredientRow input:nth-child(3) {
+    width: 80px;
+  }
 
-    button {
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    button i {
-      font-size: 16px;
-      color: #333;
-    }
+  .instructionsRow button,
+  .ingredientRow button {
+    width: 42px;
+    flex-shrink: 0;
+    border: none;
+    color: var(--text-2);
   }
 }

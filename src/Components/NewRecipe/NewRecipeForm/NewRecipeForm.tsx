@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import React, { useState } from "react";
 import styles from "./NewRecipeForm.module.css";
 
@@ -81,7 +82,7 @@ export default function NewRecipe({ onSubmit }: RecipeFormProps) {
                   setInstructions(newInstructions);
                 }}
               >
-                <i className="fa fa-trash"></i>
+                <Trash2 size={16} />
               </button>
             </div>
           </li>
@@ -136,7 +137,7 @@ export default function NewRecipe({ onSubmit }: RecipeFormProps) {
               setIngredients(newIngredients);
             }}
           >
-            <i className="fa fa-trash"></i>
+            <Trash2 size={16} />
           </button>
         </div>
       ))}

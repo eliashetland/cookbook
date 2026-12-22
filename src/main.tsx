@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { createHashRouter, RouterProvider } from "react-router-dom";
+import "@fontsource-variable/figtree";
 import "./index.css";
 import "./Colors/lightmode.css";
 import Home from "./Components/Home/Home";
