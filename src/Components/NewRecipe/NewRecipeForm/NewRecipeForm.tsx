@@ -4,6 +4,9 @@ import styles from "./NewRecipeForm.module.css";
 
 interface RecipeFormProps {
   onSubmit: (formData: IRecipeFormData) => void;
+  initial?: IRecipeFormData;
+  submitLabel?: string;
+  onCancel: () => void;
 }
 
 interface Ingredient {
@@ -21,13 +24,16 @@ export interface IRecipeFormData {
   imagePreviewUrl: string;
 }
 
-export default function NewRecipe({ onSubmit }: RecipeFormProps) {
-  const [title, setTitle] = useState("");
-  const [instructions, setInstructions] = useState<string[]>([""]);
-  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
-  const [quantity, setQuantity] = useState(0);
-  const [quantityUnit, setQuantityUnit] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
+export default function NewRecipe({ onSubmit, initial, submitLabel = "Legg til", onCancel }: RecipeFormProps) {
+  const [title, setTitle] = useState(initial?.title ?? "");
+  const [instructions, setInstructions] = useState<string[]>(initial?.instructions ?? [""]);
+  const [ingredients, setIngredients] = useState<Ingredient[]>(
+    // Copies, since the inputs change these objects
+    () => initial?.ingredients.map((ingredient) => ({ ...ingredient })) ?? []
+  );
+  const [quantity, setQuantity] = useState(initial?.quantity ?? 0);
+  const [quantityUnit, setQuantityUnit] = useState(initial?.quantityUnit ?? "");
+  const [imageUrl, setImageUrl] = useState(initial?.imageUrl ?? "");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +44,9 @@ export default function NewRecipe({ onSubmit }: RecipeFormProps) {
       quantity,
       quantityUnit,
       imageUrl,
-      imagePreviewUrl: imageUrl,
+      // Keep a separate preview image unless the image itself was changed
+      imagePreviewUrl:
+        initial && imageUrl === initial.imageUrl ? initial.imagePreviewUrl : imageUrl,
     };
     console.log(formData);
 
@@ -111,11 +119,12 @@ export default function NewRecipe({ onSubmit }: RecipeFormProps) {
           />
           <input
             type="number"
+            step="any"
             className={styles.ingAmount}
             value={ingredient.amount}
             onChange={(e) => {
               const newIngredients = [...ingredients];
-              newIngredients[index].amount = parseInt(e.target.value);
+              newIngredients[index].amount = parseFloat(e.target.value);
               setIngredients(newIngredients);
             }}
           />
@@ -157,8 +166,9 @@ export default function NewRecipe({ onSubmit }: RecipeFormProps) {
       <div className={styles.amountRow}>
         <input
           type="number"
+          step="any"
           value={quantity}
-          onChange={(e) => setQuantity(parseInt(e.target.value))}
+          onChange={(e) => setQuantity(parseFloat(e.target.value))}
         />
         <input
           type="text"
@@ -167,14 +177,19 @@ export default function NewRecipe({ onSubmit }: RecipeFormProps) {
           onChange={(e) => setQuantityUnit(e.target.value)}
         />
       </div>
-      <label>Bilde URL:</label>
+      <label>Bilde URL (valgfritt):</label>
       <input
         type="text"
         value={imageUrl}
         onChange={(e) => setImageUrl(e.target.value)}
       />
 
-      <button type="submit">Legg til</button>
+      <div className={styles.formActions}>
+        <button type="button" className={styles.cancel} onClick={onCancel}>
+          Avbryt
+        </button>
+        <button type="submit">{submitLabel}</button>
+      </div>
     </form>
   );
 }

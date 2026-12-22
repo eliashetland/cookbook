@@ -60,7 +60,6 @@ function Home() {
 
       <div className={styles.body}>
         <div className={styles.content}>
-          <h2 className={styles.title}>Oppskrifter</h2>
           <div className={styles.searchBar}>
             <input
               type="text"

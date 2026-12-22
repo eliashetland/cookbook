@@ -4,14 +4,22 @@
   justify-content: space-between;
   gap: 8px;
   height: 100%;
-  min-height: 84px;
-  padding: 10px 14px;
+  min-height: 92px;
+  padding: 14px 16px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  opacity: 0.8;
 }
 
 .header {
   margin: 0;
   font-size: 1.02rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -23,7 +31,7 @@
   gap: 4px;
   margin: 0;
   color: var(--text-2);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
@@ -31,7 +39,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: calc(var(--radius) - 1px);
+  border-radius: var(--radius);
   color: white;
 
   .date {

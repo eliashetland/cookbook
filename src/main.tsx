@@ -8,6 +8,7 @@ import Home from "./Components/Home/Home";
 import Login from "./Components/Login/Login";
 import NewRecipe from "./Components/NewRecipe/NewRecipe";
 import OneRecipe from "./Pages/OneRecipe/OneRecipe";
+import EditRecipe from "./Pages/EditRecipe/EditRecipe";
 
 import createStore from "react-auth-kit/createStore";
 import RequireAuth from "@auth-kit/react-router/RequireAuth";
@@ -45,6 +46,14 @@ const router = createHashRouter([
   {
     path: "/recipes/:id",
     element: <OneRecipe />,
+  },
+  {
+    path: "/recipes/:id/edit",
+    element: (
+      <RequireAuth fallbackPath={"/login"}>
+        <EditRecipe />
+      </RequireAuth>
+    ),
   },
 ]);
 

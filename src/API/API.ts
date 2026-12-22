@@ -24,7 +24,7 @@ export class API {
             return response;
         }
         catch (error: any) {
-            if (error.response.data?.isAuthorized === false) {
+            if (error.response?.data?.isAuthorized === false) {
                 redirect("/login");
             }
             return error.response;
@@ -40,7 +40,7 @@ export class API {
             return response;
         }
         catch (error: any) {
-            if (error.response.data?.isAuthorized === false) {
+            if (error.response?.data?.isAuthorized === false) {
                 redirect("/login");
             }
             return error.response;
@@ -56,7 +56,7 @@ export class API {
             return response;
         }
         catch (error: any) {
-            if (error.response.data?.isAuthorized === false) {
+            if (error.response?.data?.isAuthorized === false) {
                 redirect("/login");
             }
             return error.response;
@@ -72,7 +72,7 @@ export class API {
             return response;
         }
         catch (error: any) {
-            if (error.response.data?.isAuthorized === false) {
+            if (error.response?.data?.isAuthorized === false) {
                 redirect("/login");
             }
             return error.response;
