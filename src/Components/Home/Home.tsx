@@ -1,4 +1,3 @@
-import { ArrowDownWideNarrow } from "lucide-react";
 import styles from "./Home.module.css";
 import { useEffect, useMemo, useState } from "react";
 import Fuse from "fuse.js";
@@ -8,7 +7,7 @@ import { IRecipe } from "../../Model/Recipe";
 import { API } from "../../API/API";
 import Header from "../Header/Header";
 import { SortBy, SortByClass } from "../../Model/SortBy";
-import FilterModal from "../Modal/FilterModal/FilterModal";
+import FilterModal, { sortOptions } from "../Modal/FilterModal/FilterModal";
 import { useQuery } from "@tanstack/react-query";
 
 function Home() {
@@ -50,6 +49,8 @@ function Home() {
     setRecipes(SortByClass.sort(sortBy, [...recipes]));
   };
 
+  const { label: sortLabel, Icon: SortIcon } = sortOptions[filter];
+
   return (
     <>
       <Header />
@@ -71,9 +72,10 @@ function Home() {
             <button
               className={styles.filterButton}
               onClick={() => setModalOpen(true)}
-              aria-label="Sorter"
+              aria-label={`Sorter: ${sortLabel}`}
+              title={`Sorter: ${sortLabel}`}
             >
-              <ArrowDownWideNarrow size={18} />
+              <SortIcon size={18} />
             </button>
           </div>
 

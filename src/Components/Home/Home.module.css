@@ -32,17 +32,22 @@
 }
 
 .filterButton {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--border);
+  padding: 0;
+  border: none;
   border-radius: var(--radius);
-  background-color: var(--foreground);
-  color: var(--primary);
+  background-color: var(--primary);
+  color: white;
   cursor: pointer;
 }
 
 .filterButton:hover {
-  background-color: var(--primary-soft);
+  background-color: var(--primary-dark);
 }
 
 .recipeList {

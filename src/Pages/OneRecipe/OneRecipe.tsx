@@ -34,6 +34,14 @@ function OneRecipe() {
         <div className={styles.container1}>
           <div className={styles.container2}>
             <h1>{recipe?.title}</h1>
+            {(recipe.imageUrl || recipe.imagePreviewUrl) && (
+              <img
+                className={styles.image}
+                src={recipe.imageUrl || recipe.imagePreviewUrl}
+                alt={recipe.title}
+                onError={(e) => (e.currentTarget.style.display = "none")}
+              />
+            )}
             {recipe && (
               <Amount
                 unit={recipe?.quantityUnit}

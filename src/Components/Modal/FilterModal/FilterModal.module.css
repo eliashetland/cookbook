@@ -5,43 +5,96 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgb(35 32 27 / 45%);
+  background-color: rgb(12 22 38 / 45%);
+  backdrop-filter: blur(3px);
+  animation: fade 0.15s ease;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(320px, 92vw);
+  padding: 10px;
+  border-radius: 18px;
+  background-color: var(--foreground);
+  box-shadow: 0 20px 48px rgb(0 0 0 / 20%);
+  animation: rise 0.18s ease;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 2px 8px 12px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  button {
+    display: flex;
+    padding: 8px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: var(--primary-soft);
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+
+  span {
+    flex: 1;
+  }
+}
+
+.option:hover {
+  background-color: var(--primary-soft);
+}
+
+.option[aria-pressed="true"] {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+/* On phones the menu sits at the bottom, within reach of a thumb */
+@media (max-width: 500px) {
+  .body {
+    align-items: flex-end;
+  }
 
   .modal {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    width: min(320px, 90vw);
-    padding: 16px;
-    border-radius: var(--radius);
-    background-color: var(--foreground);
-    box-shadow: var(--shadow-hover);
-
-    .checkBoxContainer {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-left: 12px;
-      border-radius: 10px;
-
-      input {
-        accent-color: var(--primary);
-      }
-
-      label {
-        width: 100%;
-        padding: 10px 0;
-        cursor: pointer;
-      }
-
-      input:checked + label {
-        color: var(--primary);
-        font-weight: 700;
-      }
-    }
-
-    .checkBoxContainer:hover {
-      background-color: var(--primary-soft);
-    }
+    width: 100%;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0;
   }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes rise {
+  from { transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body, .modal { animation: none; }
 }
