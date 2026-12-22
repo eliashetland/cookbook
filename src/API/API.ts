@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const apiUrl = "https://elias1.bkx.es";
+const apiUrl = "https://cookbackend.eliashetland.com";
 // const apiUrl = "http://localhost:3000";
 const urlBuilder = (path: string) => `${apiUrl}/${path}`;
 
