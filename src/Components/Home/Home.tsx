@@ -1,6 +1,7 @@
 import { ArrowDownWideNarrow } from "lucide-react";
 import styles from "./Home.module.css";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Fuse from "fuse.js";
 import { Link } from "react-router-dom";
 import RecipeCard from "../RecipeCard/RecipeCard";
 import { IRecipe } from "../../Model/Recipe";
@@ -15,7 +16,6 @@ function Home() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState(SortBy.MOSTPOPULAR);
   const [modalOpen, setModalOpen] = useState(false);
-  const [filteredRecipes, setFilteredRecipes] = useState<IRecipe[]>([]);
 
   const { data: recipesRQ, isLoading } = useQuery({
     queryKey: ["recipes"],
@@ -34,28 +34,21 @@ function Home() {
     setRecipes(SortByClass.sort(SortBy.MOSTPOPULAR, recipesRQ));
   }, [recipesRQ])
 
-  useEffect(() => {
-    if (search === "") {
-      setFilteredRecipes(recipes);
-      return;
-    }
-    const filtered = recipes.filter((recipe) =>
-      recipe.title.toLowerCase().includes(search.toLowerCase())
-    );
-    setFilteredRecipes(filtered);
-  }, [search, recipes]);
+  const fuse = useMemo(
+    () => new Fuse(recipes, { keys: ["title"], threshold: 0.35, ignoreLocation: true }),
+    [recipes]
+  );
+
+  // A search is ordered by best match, otherwise by the chosen sorting
+  const filteredRecipes = search.trim()
+    ? fuse.search(search.trim()).map((result) => result.item)
+    : recipes;
 
   const closeModal = (sortBy: SortBy) => {
     setModalOpen(false);
     setFilter(sortBy);
-    let sortedRecipes = [...filteredRecipes];
-    let sortedAll = [...recipes];
-    SortByClass.sort(sortBy, sortedAll);
-    SortByClass.sort(sortBy, sortedRecipes);
-    setRecipes(sortedAll);
-    setFilteredRecipes(sortedRecipes);
+    setRecipes(SortByClass.sort(sortBy, [...recipes]));
   };
-
 
   return (
     <>
