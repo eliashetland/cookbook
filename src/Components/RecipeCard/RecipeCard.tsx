@@ -12,22 +12,23 @@ const formatDate = new Intl.DateTimeFormat("nb-NO", {
 });
 
 function RecipeCard(recipe: IRecipe) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
   const image = recipe.imagePreviewUrl || recipe.imageUrl;
-  const showImage = Boolean(image) && !imageFailed;
+  // Ignore values that are not links, such as the text "string" in some recipes
+  const isLink = /^https?:\/\//.test(image ?? "");
 
 
 
 
     return (
-      <div className={`${styles.recipeCard} ${showImage ? styles.withImage : ""}`}>
-        {showImage && (
+      <div className={`${styles.recipeCard} ${imageLoaded ? styles.withImage : ""}`}>
+        {isLink && (
           <img
             className={styles.image}
             src={image}
             alt=""
             loading="lazy"
-            onError={() => setImageFailed(true)}
+            onLoad={() => setImageLoaded(true)}
           />
         )}
         <h2 className={styles.header}>{recipe.title}</h2>

@@ -84,7 +84,7 @@ function OneRecipe() {
               </div>
             )}
             {error && <div role="alert" className={styles.error}>{error}</div>}
-            {(recipe.imageUrl || recipe.imagePreviewUrl) && (
+            {/^https?:\/\//.test(recipe.imageUrl || recipe.imagePreviewUrl) && (
               <img
                 className={styles.image}
                 src={recipe.imageUrl || recipe.imagePreviewUrl}
